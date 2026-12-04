@@ -1,0 +1,394 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Hooks: the research</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#FE3A35;--cream:#F9F4F1;--night:#070909;--mute:#9a938e;--line:#24201e}
+*{box-sizing:border-box}body{margin:0;background:var(--night);color:var(--cream);font:16px/1.6 Inter,system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 18px 90px}
+h1,h2,h3{font-family:Newsreader,serif;line-height:1.15}h1{font-size:38px;margin:44px 0 10px;color:var(--cream);border-top:2px solid var(--red);padding-top:22px}
+h1:first-child{border:0;margin-top:0;padding-top:0}h2{font-size:26px;margin:34px 0 8px;color:var(--red)}h3{font-size:21px;margin:26px 0 6px}
+em{color:#e9dfd8}strong{color:#fff}hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}th{background:#121413;color:var(--mute);font-weight:600;position:sticky;top:0}
+td:first-child{white-space:nowrap;color:var(--red);font-weight:600}li{margin:6px 0}p{margin:10px 0}
+@media (max-width:720px){.tw{border:0;overflow:visible}table,tbody,tr,td{display:block;width:100%}thead,tr:first-child:has(th){display:none}
+tr{background:#111312;border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:6px 2px}td{border:0;padding:5px 12px;white-space:normal!important}
+td::before{content:attr(data-label);display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:1px}}
+@media (max-width:720px){h1{font-size:30px;overflow-wrap:anywhere}}body{overflow-x:hidden}</style></head><body><main><h1>Open a gap the viewer must close</h1>
+<p>A hook that cuts the 3-second skip does two jobs within about two seconds. First, it makes the subject unmistakable, mostly through a picture that is already moving. Second, it plants one specific question the viewer cannot answer from what they already believe, best of all by contradicting something they are sure of. It then hands that question on to the next one before the first is fully closed. Adam's "yeah, duh" test is the right gate for the second job. In trivia experiments, <strong>confidence in a correct answer predicted lower curiosity (β −0.41), while being confidently wrong drove surprise (0.65) and curiosity (0.37)</strong>, and every major hook coach describes the truism failure under another name. Our own data adds a warning: across <strong>128 trial reels, agreed truism hooks skipped no more than the rest (+0.3 points after allowing for format and posting week, 95% CI −8.6 to +9.3)</strong>. Blind ratings of the hooks didn't predict skip either (rho −0.06). Format, posting week and the opening picture explained far more than the words. Skip itself matters enormously: <strong>16 of 19 trials under 30% skip got Instagram's push, and none of the 26 at 50% or more did</strong>. No peer-reviewed study tests a curiosity gap against swipe-away in vertical video. Everything about the first seconds is extrapolated from labs, headline tests and ad research. In headline tests, single wording features move clicks by only 1 to 6%, far below the roughly 10-point difference one pair of our trial reels can detect. So: use the yeah-duh test as a gate, put the gap in the picture, and enter through someone else's story rather than "your website" (our one exploratory signal: +9.7 points of skip in pixel and 3D films). Spend testing effort on big whole-hook contrasts, repeated across 4 to 6 films and read once at 24 hours. Two notes on sources. The researcher note <code>our_hooks_vs_skip.md</code> reads as complete, with five full sections whose numbers match its output files, but it never had its own rewrites rated and its worst-ten list is mostly retired AI-news topics. The Hermès-silk creator Adam mentioned was not found.</p>
+<h2>"Yeah, duh" is a confidence test, and confidence switches curiosity off</h2>
+<p>Loewenstein's information-gap theory, still the backbone of the field, defines curiosity as a feeling of deprivation. It fires only when a person notices a <em>specific</em> gap between what they know and a reference point they now want to reach. In his words, "the same degree of knowledge can evoke or not evoke curiosity depending on the level of one's reference point" (<a href="https://www.cmu.edu/dietrich/sds/docs/loewenstein/PsychofCuriosity.pdf">Loewenstein 1994</a>). Two conditions kill it.</p>
+<ul>
+<li><strong>Too little knowledge means no gap is felt.</strong> Someone who knows 3 of 50 state capitals thinks of it as knowing three, while someone who knows 47 thinks of it as missing three. The hook therefore has to supply "the tiny, initial clue", in Proust's phrase.</li>
+<li><strong>Too much felt knowledge kills it too.</strong> Once a jigsaw player confidently guesses the picture is the Mona Lisa, curiosity about the remaining pieces drops. Loewenstein calls overconfidence "an absolute barrier to curiosity" (<a href="https://www.cmu.edu/dietrich/sds/docs/loewenstein/PsychofCuriosity.pdf">Loewenstein 1994</a>).</li>
+</ul>
+<p>Later work fixes the shape. In Kang's trivia study, curiosity was an inverted U of confidence and <strong>peaked near 50% confidence</strong>, though the sample was only 19 students (<a href="https://www.cmu.edu/dietrich/sds/docs/loewenstein/WickCandleLearning.pdf">Kang et al. 2009</a>). It is the viewer's <em>felt</em> closeness to the answer that counts (r = .23), not how close they really are (r = .09) (<a href="https://www.kiddlab.com/_files/ugd/0975fd_fe8691bfabc3409b96b14d668cc6bf39.pdf">Wade &amp; Kidd 2019</a>).</p>
+<p>The strongest single result for hook writers comes from Vogl's replicated trivia studies. Their pooled paths show <strong>high-confidence errors driving surprise at 0.651 and curiosity at 0.365, and confidence in correct answers <em>lowering</em> curiosity at −0.409</strong> (<a href="https://www.frontiersin.org/articles/10.3389/fpsyg.2019.02474/full">Vogl et al. 2019</a>; <a href="https://doi.org/10.1037/emo0000578">Vogl et al. 2020</a>). The finding was "fully robust across all 3 studies". Attention research points the same way:</p>
+<ul>
+<li>Itti and Baldi define surprise as how far data moves a viewer's beliefs. Watching television, people sent <strong>72% of gaze shifts to above-average-surprise locations</strong> (<a href="https://ilab.usc.edu/publications/Itti_Baldi09vr.html">Itti &amp; Baldi</a>). This is a low-level visual model, not surprise at meaning.</li>
+<li>Infants look away from highly predictable events as well as from overwhelming ones (<a href="https://doi.org/10.1371/journal.pone.0036399">Kidd et al. 2012</a>).</li>
+</ul>
+<p>A truism sits at confidence near 100%. It moves no belief, so it creates no prediction error and nothing to close. That is the mechanism behind Adam's test. It is why "successful people protect their investments" fails, and why "a perfect copy of your bank's login took your password" beats "protect your passwords": the second contradicts the confident belief "I'd spot a fake".</p>
+<p>Three replies kill a hook, not one.</p>
+<ul>
+<li><strong>"Yeah, duh."</strong> The viewer already knows the answer. This is Adam's test.</li>
+<li><strong>"So what?"</strong> The gap concerns nothing the viewer will use. Dubey and Griffiths model curiosity as the expected usefulness of information (<a href="https://doi.org/10.1037/rev0000175">Dubey &amp; Griffiths 2020</a>), and Kallaway calls this failure "irrelevance".</li>
+<li><strong>"Huh?"</strong> The viewer can't decode the gap in a second. In a clip very likely of Kinsman (the speaker isn't named on screen): "a confused brain will scroll. But a curious one will stick around" (<a href="https://www.youtube.com/watch?v=ewM3NvDfz98">clip</a>).</li>
+</ul>
+<p>A good hook sits in the band between these three, which is Kidd's "Goldilocks" zone.</p>
+<p>The coaches describe the same failure without using the word truism:</p>
+<ul>
+<li><strong>Kallaway</strong> says curiosity needs "the distance between the current common belief of the viewer and some contrarian or alternative perspective" (<a href="https://www.youtube.com/watch?v=2byPP_9F0-Q">Kallaway</a>). A truism is an A with no B.</li>
+<li><strong>Kinsman</strong> warns that "if your first sentence is a payoff and it's just a really strong bold sentence, there's no curiosity gap" (<a href="https://www.youtube.com/watch?v=ewM3NvDfz98">clip</a>).</li>
+<li><strong>heyDominik</strong> asks "what is the question you want people to pop in their head?" (<a href="https://www.youtube.com/watch?v=Xqy9L-88wcw">heyDominik</a>).</li>
+</ul>
+<p>The only source found using "truism" itself is a tool vendor's blog. Its weak example, "Hooks are really important for your videos", is true, obvious and dull (<a href="https://captions.ai/blog/video-hooks-how-to-write-a-scroll-stopping-opening">Captions.ai</a>).</p>
+<p>Our own catalogue holds three kinds of truism, all found by two blind raters (<a href="/Users/adam/studio/research_notes/Short%20form%20hooks%20curiosity%20gap/our_hooks_vs_skip.md">our_hooks_vs_skip.md</a>):</p>
+<ul>
+<li><strong>The obvious-bad hypothetical</strong>, such as "What if your site won't fit a phone". It accounts for 11 of our 12 agreed truisms.</li>
+<li><strong>The empty label</strong>, such as "Your shop is down there".</li>
+<li><strong>The platitude</strong>, such as "If your business is on page two of Google, nobody lands there".</li>
+</ul>
+<p>One case teaches the most. Both raters called "What if a perfect copy of your bank's login... just took your password?" a truism, because the "What if" wrapper made it read as an obvious bad hypothetical. Yet its content is a belief flip, and it skipped only 24.8%. <strong>Never wrap a belief flip in a hypothetical; state it as something that happened.</strong></p>
+<p>Two more findings point to where gaps are easiest to open.</p>
+<ul>
+<li><strong>Explanations, not facts.</strong> People feel they understand complex phenomena far better than they do, and the illusion is strongest for explanations rather than facts (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3062901/">Rozenblit &amp; Keil 2002</a>). "How Google picks the three businesses on the map" is therefore richer ground than any statistic. This is an inference: they didn't measure curiosity.</li>
+<li><strong>Ask for a guess first.</strong> A surprise response appeared "only when a prediction was made beforehand" (<a href="https://doi.org/10.1016/j.learninstruc.2018.01.013">Brod et al. 2018</a>). Guessing with feedback also raised curiosity in Loewenstein's own studies. A hook that gets the viewer to silently commit to a guess ("which of these two still works?") sets up the surprise the reveal needs.</li>
+</ul>
+<h2>Tie the gaps in a chain, never a pile</h2>
+<p>Adam asked for "multiple of those curiosity gaps tied together". The evidence supports chaining gaps one after another, not stacking them at frame 0.</p>
+<ul>
+<li><strong>Curiosity fades.</strong> Loewenstein notes it "requires attention" and "will typically end when attention is distracted", and the next reel is one thumb away. Satisfying it "leaves one in a neutral hedonic state" (<a href="https://www.cmu.edu/dietrich/sds/docs/loewenstein/PsychofCuriosity.pdf">Loewenstein 1994</a>). One big mystery held to the end leaks away, and its answer underwhelms.</li>
+<li><strong>A short tease then an answer is enjoyed.</strong> About 12 seconds of uncertainty followed by the answer was enjoyed more than being told directly (<a href="https://www.chicagobooth.edu/review/how-hook-customers-first-tease-them">Ruan, Hsee &amp; Lu, via Chicago Booth</a>).</li>
+<li><strong>Better-than-expected answers stick.</strong> Answers more rewarding than anticipated were remembered better (<a href="https://shohamylab.zuckermaninstitute.columbia.edu/sites/default/files/2017-02/Curiosity.pdf">Marvin &amp; Shohamy 2016</a>).</li>
+<li><strong>Zeigarnik is dead.</strong> The popular "unfinished things stick in the brain" is not supported: the 2025 meta-analysis found <strong>a recall ratio of 1.09, essentially no memory advantage</strong>. What survives is the Ovsiankina effect: people resume tasks they have started <strong>about 67% of the time</strong> (<a href="https://doi.org/10.1057/s41599-025-05000-w">Ghibellini &amp; Meier 2025</a>). The honest use is a small task the viewer has begun themselves, not a "wait for it".</li>
+</ul>
+<p>Our own and studied data say the same. On 4 Nov, <strong>the average viewer had left before the main payoff in 18 of 20 of our reels</strong> (<a href="/Users/adam/studio/reports/Viral%20psychology%20open%20loop%20rules.md">Viral psychology report</a>), so a payoff saved for the end is never seen by most of the audience. In our study of bit_wonder and yami loops, <strong>13 of 14 winners paid twice: an answer midway, then a turn that flips the start. None of the 4 flops did</strong> (<a href="/Users/adam/OneDrive/Claude/claude-video-brain/knowledge/34-story-and-hook-rules.md">knowledge/34</a>).</p>
+<p>The coaches describe the same handover.</p>
+<ul>
+<li><strong>Kallaway's curiosity loop:</strong> "the viewer sees something, asks a hypothetical question in their mind, gets some additional context to answer it, but that spurs a new question" (<a href="https://www.youtube.com/watch?v=2byPP_9F0-Q">Kallaway</a>).</li>
+<li><strong>heyDominik:</strong> "when you do close the loop, you want to open another one" (<a href="https://www.youtube.com/watch?v=Xqy9L-88wcw">heyDominik</a>).</li>
+<li><strong>Kinsman</strong> sets the ceiling: "create probably as many questions as possible, but while maintaining clarity", with "two or three things max" in a frame (<a href="https://www.youtube.com/watch?v=ewM3NvDfz98">clip</a>).</li>
+</ul>
+<p>The working structure is a <strong>handover chain</strong>. Each answer <em>is</em> the next question, joined by "but" or "therefore". At most two questions are open at once, and a small real answer lands by about 10 seconds while a bigger question stays open. Inside the hook itself, the picture opens a "what is happening?" gap and the first line closes it within one or two seconds, opening a "why?" or "how?" gap as it does.</p>
+<p>Adam's own "Claude is late for work" opening shows the shape (<a href="/Users/adam/OneDrive/Claude/claude-video-brain/knowledge/36-creative-direction-brief.md">knowledge/36</a>):</p>
+<ol>
+<li>The camera swoops over a sprinting, terrified man. Why is he running like that?</li>
+<li>A calm voice: "Claude is late for work". This closes the what and opens "why this much panic?"</li>
+<li>"But he doesn't know where work is."</li>
+<li>"Because every morning he forgets."</li>
+<li>"So some days he's early, and some days he turns up in a Hawaiian shirt."</li>
+<li>"Then someone gives him a map", and the turn.</li>
+</ol>
+<p>A pile, by contrast, opens three mysteries in frame 0 and produces the "huh?" exit.</p>
+<h2>Five coaches agree on clarity first, then contrast, and none shows data</h2>
+<p><strong>Kallaway</strong> has the most complete model. A hook "only has to give them two things: topic clarity and on-target curiosity" (<a href="https://www.youtube.com/watch?v=2byPP_9F0-Q">Kallaway</a>). He names four ways a hook fails: delay (the topic arrives after line one), confusion, irrelevance and disinterest. His formula is a context lean, then a scroll-stop interjection on a contrasting word ("but", "however", "yet"), then a "contrarian snapback". His Vegas Sphere example: "The tech in the Vegas Sphere is insane. Biggest screen ever built... But get this: the screen is actually the least impressive part of the whole thing" (<a href="https://www.youtube.com/watch?v=LmXpbP7dD48">Kallaway</a>). He insists the spoken, visual, text and audio hooks must say the same thing. His six archetypes (fortune teller, experimenter, teacher, magician, investigator, contrarian) are all routes to an A-against-B contrast (<a href="https://www.youtube.com/watch?v=xnOe8aA9Pmw">Kallaway</a>). His claim that visual hooks are more powerful drifts from "10 times" to "probably 100 times" across videos, so treat "visual first" as his judgement, not a measurement (<a href="https://www.youtube.com/watch?v=t5Z-Q1bg1tU">Kallaway</a>).</p>
+<p><strong>Adley Kinsman</strong> says every hook "non-negotiably" must create "a visceral emotion" and "a curiosity loop" (<a href="https://www.youtube.com/watch?v=UzA0WaXlNZ0">Ed Mylett interview</a>). Her "combo method" pairs two things that don't belong together, like a rack of ribs cooking on a car engine. That scene is clear about what is happening and leaves you curious where it is going. She targets <strong>90% retention at six seconds</strong>, but the "top 1%" claim behind it is shown without data (<a href="https://www.socialmediaexaminer.com/6-steps-formula-to-a-billion-views-adley-kinsman-viral-video-secrets/">Social Media Examiner</a>).</p>
+<p><strong>Jenny Hoyos</strong>, the clearest short-form specialist, has these rules (<a href="https://blog.youtube/creator-and-artist-stories/youtube-shorts-deep-dive/">YouTube Blog</a>; <a href="https://www.youtube.com/watch?v=As7abwNhG7Y">Jay Clouse interview</a>; <a href="https://www.youtube.com/watch?v=k05jzL5FDi0">JeremyB</a>):</p>
+<ul>
+<li>"you have one second to hook someone."</li>
+<li>The hook must be understood "without even listening to it".</li>
+<li>She writes at a fifth-grade reading level.</li>
+<li>She follows the hook with a two-line foreshadow, "usually 3 seconds or less".</li>
+<li>She knows the last line before filming.</li>
+<li>"If you cannot easily explain the concept in less than 10 words, do not make the video."</li>
+<li>Her pace example: "McDonald's banned this item", with "let's get started" replaced by "so I cooked illegally".</li>
+</ul>
+<p><strong>heyDominik's</strong> repairs of real creators' hooks are the most practical (<a href="https://www.youtube.com/watch?v=Xqy9L-88wcw">heyDominik</a>):</p>
+<ul>
+<li>Add context to a bare claim. "I definitely don't cut out carbs" leaves the viewer asking "but like, why?"</li>
+<li>Challenge a common belief: "lean at 45, and I eat carbs every day."</li>
+<li>Drop "who can relate?"</li>
+<li>Blur the answer if it shows in frame 0. The blueberries visible under "this coffee should not taste good" let viewers solve it themselves and leave.</li>
+</ul>
+<p><strong>Paddy Galloway</strong>, on YouTube's own channel, adds the payoff rule: "deliver on the promise". YouTube's new tool for testing two cuts of a video judges hooks on retention, not clicks, because a better hook can still lose if "the video didn't live up to it" (<a href="https://www.youtube.com/watch?v=j7GtybYc6gk">Creator Insider</a>).</p>
+<p>The coaches agree on clarity first, the picture first, one planted question, and paying it off. They split on four things:</p>
+<ul>
+<li><strong>How long the hook window is:</strong> one second (Hoyos), topic within 1 to 2 seconds (Kallaway), three seconds (Kane), six seconds (Kinsman).</li>
+<li><strong>Whether to give value up front or withhold it.</strong> This mostly dissolves if you give clarity and a first true fact, and withhold only the one answer, as Kallaway's Sphere hook does.</li>
+<li><strong>"You" against "I".</strong> This is a genre split: first person suits visible stunts, while "you" suits problem-solving content.</li>
+<li><strong>How much strangeness a frame can carry.</strong></li>
+</ul>
+<p>All their evidence is self-reported. The published same-content hook tests are confounded or flat (<a href="/Users/adam/studio/research_notes/Short%20form%20hooks%20curiosity%20gap/creator_frameworks.md">creator_frameworks.md</a>):</p>
+<ul>
+<li>Akari &amp; Co's 4,128 against 1.5 million views compared a trial reel with a grid post (<a href="https://theviralventi.beehiiv.com/p/4k-to-1-5m-views-how-to-a-b-test-reels-on-instagram">The Viral Venti</a>).</li>
+<li>Ash Harris's cleaner within-trial pair came out at about 2,000 against 2,300 (<a href="https://moderncreator.app/2026-07-16-ash-harris-the-trial-reels-cheat-code-100-posts-3-1m-views-20-500-new-followers">Modern Creator</a>).</li>
+<li>One creator posted the same video five times with five text hooks, and all "performed almost exactly the same" (<a href="https://www.threads.com/@_outdoorsygirl_/post/DTJULUSkROF/">Threads</a>).</li>
+</ul>
+<p><strong>The Hermès-silk creator was not found.</strong> Exact-phrase and descriptive searches for a twilly or scarf seller whose hook "successful people protect their investments" was called a truism returned only listings and unrelated "protect your investment" copy. Instagram and TikTok speech is poorly indexed, so the story may be real but unfindable this way. Asking Adam where he saw it is the fastest route.</p>
+<p>Read through the frameworks, the line fails on every test. It never names the object, it states what everyone agrees with, and it closes itself. The rebuild would show the twilly tied round a bag handle at frame 0, name it in the first line, and set up a contrast between what people assume the silk is for and what it does. Any such claim would need a source; that reading is ours, not the creator's.</p>
+<h2>Platforms count the first three seconds but set no target</h2>
+<p>Instagram defines <strong>skip rate as "the percentage of views where viewers skip a Reel within the first 3 seconds"</strong>. It replaced view rate in August 2025 alongside a retention graph, where "the flatter the line, the more engaged your audience is" (<a href="https://www.socialmediatoday.com/news/instagram-adds-retention-insights-reels/758464/">Social Media Today</a>). It entered the Graph API in December 2025 (<a href="https://developers.facebook.com/blog/post/2025/12/03/instragram-api-updates/">Meta for Developers</a>).</p>
+<p>Mosseri names the <strong>top three ranking signals as watch time, likes and sends</strong>, with sends "slightly more important for unconnected content" (<a href="https://www.socialmediatoday.com/news/instagram-shares-algorithm-insights-2025/738034/">Social Media Today</a>). Trial reels reach only non-followers, so they are unconnected by design. Instagram's creator site says "experiment with different hooks, including the opening three seconds" and "measure month over month, not reel over reel" (<a href="https://creators.instagram.com/meta-creator-boost/how-instagram-decides-who-sees-your-content/">Instagram Creators</a>). It publishes no benchmark and has never said skip rate is a direct ranking input.</p>
+<p>One open question in the notes is settled by our own data. A German report claimed skip rate wasn't available for trial reels, but our live report returned <code>reels_skip_rate</code> for <strong>all 134 of our trial reels</strong> (<a href="/Users/adam/VideoScratch/hook-research/live_report_2026-12-04.txt">live report</a>).</p>
+<p>YouTube Shorts measures "the percentage of times viewers stayed to watch past the initial seconds" without saying how many seconds (<a href="https://support.google.com/youtube/answer/12220281?hl=en">YouTube Help</a>). Galloway's study of <strong>5,400 Shorts from 33 channels</strong> found that Shorts <strong>under 60% viewed rarely did well</strong>, while the best sat at <strong>70 to 90%</strong> (<a href="https://threadreaderapp.com/thread/1646898356419981315.html">Galloway thread</a>). That converges with our own push threshold below: under 30% skip is roughly his 70% floor, though the two metrics aren't identical.</p>
+<p>TikTok has never published an organic hook statistic. Its first-seconds figures are all from ads:</p>
+<ul>
+<li>More than <strong>63% of its highest-click-through auction ads show the key message within 3 seconds</strong> (<a href="https://ads.tiktok.com/business/library/Auction_Ads_Creative_Tips.pdf">TikTok PDF</a>).</li>
+<li><strong>Half of an ad's impact lands in the first 2 seconds</strong> and 90% of its recall impact by 6 seconds (<a href="https://ads.tiktok.com/business/en-US/blog/resonance-key-factor-ad-effectiveness">TikTok for Business</a>).</li>
+</ul>
+<p>Meta's newest guidance, from December 2025 Toluna research, says that showing the brand and main message within 5 seconds made an ad 1.7 times likelier to rank in the top 20%, and <strong>delivering the hook with both picture and sound gave 1.5 times</strong> (<a href="https://www.socialmediatoday.com/news/meta-shares-reels-tips-for-marketers/806808/">Social Media Today</a>). The older floor still matters. Feed content is recalled after <strong>0.25 seconds</strong> of exposure, and mobile users spent <strong>1.7 seconds</strong> per item on average (<a href="https://www.facebook.com/business/news/insights/capturing-attention-feed-video-creative">Facebook IQ</a>). In TikTok logs donated by 347 users, <strong>24% of views were skipped before the first fifth of the video</strong> (<a href="https://arxiv.org/html/2301.04945v2">Zannettou et al.</a>).</p>
+<p>The best independent dataset is Emplifi's 10,110 Facebook brand Reels. In it, a person on screen early went with about <strong>+10% retention at 10 seconds but −2.4% at 30 seconds and −7.4% reach</strong>, and speech went with <strong>+24.7% retention at 10 seconds</strong> (<a href="https://www.socialmediatoday.com/news/human-speech-and-presence-help-drive-reels-engagement/815381/">Social Media Today</a>; <a href="https://emplifi.io/resources/facebook-reels-data/">Emplifi</a>). It is correlational, with no method disclosed.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Figure you'll see quoted</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Figure you'll see quoted">"You have 1.3 seconds"</td><td data-label="Status">No primary source exists. The real figure is 1.7 s, an average dwell time, not a decision window (<a href="https://www.facebook.com/business/news/insights/capturing-attention-feed-video-creative">Facebook IQ</a>)</td></tr>
+<tr><td data-label="Figure you'll see quoted">"65% who watch 3 s watch 10 s" ("2025 Meta study")</td><td data-label="Status">No primary source found</td></tr>
+<tr><td data-label="Figure you'll see quoted">"Verbal + visual hook = +47% retention", "hooks under 2 s = +23% completion", "face in 3 s = +35%"</td><td data-label="Status">Blog clusters only, no method</td></tr>
+<tr><td data-label="Figure you'll see quoted">"A send is worth 3 to 5 likes"</td><td data-label="Status">A vendor claim, not Mosseri's</td></tr>
+<tr><td data-label="Figure you'll see quoted">"Skip rate became a ranking signal in July 2026"</td><td data-label="Status">No Instagram statement backs it</td></tr>
+<tr><td data-label="Figure you'll see quoted">"Capture attention in the first 3 seconds" (attributed to Meta)</td><td data-label="Status">Not found in any Meta primary. Meta's own wording is "within the first 5 seconds"</td></tr>
+</tbody>
+</table></div>
+<h2>The picture does the hooking; the words add the question</h2>
+<p>The lab evidence favours a picture that <em>starts</em> moving.</p>
+<ul>
+<li><strong>New movement captures attention</strong>, while movement already under way does not (<a href="https://pubmed.ncbi.nlm.nih.gov/12930472/">Abrams &amp; Christ 2003</a>).</li>
+<li><strong>Faces and text pull the eye.</strong> In still scenes people looked at faces 16.6 times and text 11.1 times more than at comparable regions (<a href="https://resolver.caltech.edu/CaltechAUTHORS:20130816-103355264">Cerf et al. 2009</a>).</li>
+<li><strong>Pictures win first glances whatever their size; text has to be big.</strong> Across 1,363 print ads, the picture captured attention "independent of its size", while text captured it "in direct proportion to its surface size" (<a href="https://doi.org/10.1509/jmkg.68.2.36.27794">Pieters &amp; Wedel 2004</a>).</li>
+<li><strong>Clutter and a centred brand drive viewers away.</strong> In eye-tracking of 31 TV commercials with nearly 2,000 viewers, <strong>dispersed attention and a centrally placed brand predicted zapping</strong>, and pulsing the brand later reduced it (<a href="https://doi.org/10.1287/mksc.1100.0567">Teixeira, Wedel &amp; Pieters 2010</a>).</li>
+</ul>
+<p>So frame 0 needs one focal point and no logo.</p>
+<p>The six reference reels Adam called "goated", "stunning" or "a banger" turn that into a recipe. All six open on a concrete subject already in motion, with 0 to 4 words of text. A second text beat lands at 0.4 to 1.2 seconds, five of the six have a number moving by about 1 second, four put eyes on an object, and all six loop back to frame 0 (<a href="/Users/adam/vaults/coltura/Log/2026-12-04%20-%20frame-0%20study%20of%20Adam's%20reference%20reels.md">frame-0 study</a>). None of the titles describes the picture. Each adds a job, a paradox or half a claim:</p>
+<ul>
+<li>"DON'T SWALLOW" then "FOR 20 SECONDS" over a live countdown (114,547 likes; <a href="https://www.instagram.com/reel/DfEeekmgjHs/">reel</a>).</li>
+<li>"YOUR KNUCKLE CRACK", completed at 1.2 s by "IS A BUBBLE BORN" (210,764 likes; <a href="https://www.instagram.com/reel/DfIqOKUCneZ/">reel</a>).</li>
+<li>"¿UN MOTOR SIN PISTONES?" with a live rev counter (112,448 likes; <a href="https://www.instagram.com/reel/DgJcwqxlOt8/">reel</a>).</li>
+</ul>
+<p>Likes are not views, and we have no retention data for any of them.</p>
+<p>Subtitle reading runs at <strong>about 15 to 20 characters a second</strong> (<a href="https://www.middlebury.edu/institute/advancing-your-career/career-guide/top-three-video-subtitling-mistakes-beginners-make">Middlebury, on Netflix's limit</a>), so the first second holds one line of 2 to 4 words. Emplifi found that text helped music-led Reels (+9.8% retention at 30 s) but slightly hurt speech-led ones (−6% at 10 s) (<a href="https://emplifi.io/resources/facebook-reels-data/">Emplifi</a>). Our films carry Adam's cloned voice, so on-screen text should stay minimal and say the same idea as the voice, which is Kallaway's alignment rule.</p>
+<p>Participation hooks have a plausible mechanism: prediction before reveal, and the urge to resume a started task. But <strong>no published data shows they lift retention</strong>. Our seven participation hooks showed no difference (+1.3 points, CI −15.5 to +13.3), although our single best 2D trial was "Find the mistake in this AI picture" at <strong>19.9% skip</strong>.</p>
+<p>Adam's own rulings pull both ways here.</p>
+<ul>
+<li><strong>16 and 24 Oct:</strong> questions and instructions aren't hooks (<a href="/Users/adam/OneDrive/Claude/claude-video-brain/knowledge/30-hook-templates-talha.md">knowledge/30</a>).</li>
+<li><strong>2 Dec:</strong> "every opening gives the viewer a job plus a number ticking from frame 0" (<a href="/Users/adam/OneDrive/Claude/claude-video-brain/knowledge/28-adam-reel-rules.md">knowledge/28</a>).</li>
+</ul>
+<p>These reconcile. A bare instruction with nothing at stake is not a hook. An instruction tied to a live number and an answer the viewer wants is.</p>
+<p>For counters, the nearest controlled evidence is from survey progress bars. In a meta-analysis of 32 experiments, a constant bar didn't reduce drop-off, a bar that moved fast then slow did, and one that crawled early made drop-off worse (<a href="https://research.google/pubs/pub41653">Villar et al. 2013</a>). That argues for escalating in big early jumps, such as 1, 10, 100, 1,000, never a slow crawl.</p>
+<h2>Hook formulas, ranked by what stands behind them</h2>
+<p>No hook formula has been tested on swipe-away in a controlled study. The table ranks each by the strength of its <em>mechanism</em> and the best real example.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Shape</th>
+<th>Real example</th>
+<th>What stands behind it</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Formula"><strong>Belief flip</strong></td><td data-label="Shape">State what the viewer is sure of, then break it</td><td data-label="Real example">heyDominik: "lean at 45, and I eat carbs every day"; ours: "A car dealer's AI agreed to sell a new Chevy for one dollar" (23.8% skip in 3D)</td><td data-label="What stands behind it"><strong>Strong mechanism</strong>: high-confidence errors drive surprise and curiosity across 3 studies (<a href="https://www.frontiersin.org/articles/10.3389/fpsyg.2019.02474/full">Vogl</a>); untested on reels</td></tr>
+<tr><td data-label="Formula"><strong>Context, lean, snap back</strong></td><td data-label="Shape">Topic in line 1, a lean, then "but" and the opposite</td><td data-label="Real example">Kallaway's Vegas Sphere (8M views, self-reported)</td><td data-label="What stands behind it">Belief-flip mechanism plus practitioner consensus; no test (<a href="https://www.youtube.com/watch?v=LmXpbP7dD48">Kallaway</a>)</td></tr>
+<tr><td data-label="Formula"><strong>Named person, specific event, twist withheld</strong></td><td data-label="Shape">Someone + what happened + not why</td><td data-label="Real example">Hoyos: "McDonald's banned this item"; ours: "A hotel worker in Malaysia had to tell an elderly couple, there is no cable car" (29.8%)</td><td data-label="What stands behind it"><strong>Moderate</strong>: third-person singular words were the largest positive feature in Upworthy tests, about +6% clicks per SD (<a href="https://home.uchicago.edu/ourminsky/Banerjee_Urminsky_Headlines.pdf">Banerjee &amp; Urminsky</a>); "he/she" odds ratio about 1.25 in a registered report (<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0281682">Gligorić et al.</a>)</td></tr>
+<tr><td data-label="Formula"><strong>Half a sentence, finished at about 1 s</strong></td><td data-label="Shape">An incomplete claim; the second beat completes it</td><td data-label="Real example">"YOUR KNUCKLE CRACK" → "IS A BUBBLE BORN" (210,764 likes)</td><td data-label="What stands behind it">Pattern in 6 of 6 references; no test</td></tr>
+<tr><td data-label="Formula"><strong>Job plus live number</strong></td><td data-label="Shape">An instruction the viewer can do now, with a timer</td><td data-label="Real example">"DON'T SWALLOW for 20 seconds" (114,547 likes); "YOU SAW THE FLASH. NOW COUNT:" (152,732)</td><td data-label="What stands behind it">Prediction and resumption mechanisms (<a href="https://doi.org/10.1016/j.learninstruc.2018.01.013">Brod</a>; <a href="https://doi.org/10.1057/s41599-025-05000-w">Ghibellini &amp; Meier</a>); no lift data</td></tr>
+<tr><td data-label="Formula"><strong>A bet the viewer can place</strong></td><td data-label="Shape">A binary or guessable question with a real answer</td><td data-label="Real example">bit_wonder "BEE WAGGLE DANCE / CAN YOU READ IT?"; ours: "What does this shop sell? (You get half a second.)" (26.1%, 3 shares)</td><td data-label="What stands behind it">Prediction mechanism; but question <em>marks</em> lose in headline data, so keep it a real bet, not rhetoric</td></tr>
+<tr><td data-label="Formula"><strong>Two things that don't belong</strong></td><td data-label="Shape">An incongruous pairing, clear in one glance</td><td data-label="Real example">Kinsman's ribs on a car engine; Adam's blockbuster panic + "Claude is late for work"</td><td data-label="What stands behind it">Loewenstein lists violated expectations as a trigger; Kinsman self-reported</td></tr>
+<tr><td data-label="Formula"><strong>Payoff first, then rewind</strong></td><td data-label="Shape">Show the end for under 1 s, cut to "day 1"</td><td data-label="Real example">CutCount "1 Cut VS 100,000 Cuts" (175,607 likes)</td><td data-label="What stands behind it">One reference; Hoyos's foreshadow is the spoken version</td></tr>
+<tr><td data-label="Formula"><strong>Forward pointer as a statement</strong></td><td data-label="Shape">"This is why...", "Here's what..."</td><td data-label="Real example">Our variants: "This is why your phone isn't ringing" (top-scored line in its set)</td><td data-label="What stands behind it"><strong>Small</strong>: about +3% clicks per SD at Upworthy; "here/this" weakly helpful at Chartbeat (<a href="https://www.niemanlab.org/2021/10/how-a-b-testing-can-and-cant-improve-your-headline-writing/">Nieman Lab</a>)</td></tr>
+</tbody>
+</table></div>
+<p>The headline experiments are the only large randomised evidence on wording. They make one point emphatically: <strong>wording features are small levers</strong>.</p>
+<ul>
+<li>Across Upworthy's archive, language features explained about 5% of click variation within tests (<a href="https://home.uchicago.edu/ourminsky/Banerjee_Urminsky_Headlines.pdf">Banerjee &amp; Urminsky</a>).</li>
+<li>Pre-registered features picked the winning headline of a pair only <strong>54.4%</strong> of the time (<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0281682">Gligorić et al. 2023</a>).</li>
+<li>Repeat tests of <em>identical</em> headlines changed winner about a quarter of the time across 141,000 Chartbeat tests (<a href="https://www.niemanlab.org/2021/10/how-a-b-testing-can-and-cant-improve-your-headline-writing/">Nieman Lab</a>).</li>
+</ul>
+<p>Where independent sources agree on direction:</p>
+<ul>
+<li><strong>Questions hurt.</strong> About −3% per SD at Upworthy, −17 performance points in Dutch newsletters (<a href="https://pure.uva.nl/ws/files/20924776/Effective_Headlines_of_Newspaper_Articles_in_a_Digital_Environment.pdf">Kuiken et al. 2017</a>), and plain summary headlines beat curiosity-style ones in a nine-site local-news field test (<a href="https://pike.psu.edu/publications/chi21.pdf">Molina et al., reviewing Scacco &amp; Muddiman</a>).</li>
+<li><strong>"You" does nothing reliable</strong>, and "we" hurts.</li>
+<li><strong>Fear words lower clicks</strong> (about −0.7% per SD), while each negative word raised them about 2.3% on an entertainment-seeking audience (<a href="https://www.nature.com/articles/s41562-023-01538-4">Robertson et al. 2023</a>).</li>
+<li><strong>Negativity is not universal.</strong> It had no average effect across 398 other news platforms, and it backfired with readers seeking credibility (<a href="https://akshinabanerjee.com/research">Banerjee research</a>), which may describe trade owners weighing a supplier.</li>
+<li><strong>Concreteness is conditional.</strong> It helped vague headlines and hurt already-concrete ones, which made up half of all tests (<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11704130/">Le Quéré &amp; Matias 2025</a>).</li>
+<li><strong>Withhold the answer, never the subject.</strong> Clickbait's empty definite references ("this one trick") create mental files "with little or no content" (<a href="https://doi.org/10.1016/j.pragma.2020.12.023">Scott 2021</a>).</li>
+</ul>
+<p>Curiosity clicks also went with slightly fewer likes per click in 100,000 WeChat articles (<a href="https://deepblue.lib.umich.edu/items/e4235eeb-79e7-4491-85c9-92425c1fd8d9">Qiu &amp; Golman</a>). That is the payoff obligation in data form.</p>
+<h2>Our 128 trial reels: skip decides the push, and the opening line barely moves skip</h2>
+<p>Our data was read live on 4 Dec: 180 reels with a skip rate, of which 128 were trial reels aged 48 hours or more. The full dataset is in <a href="/Users/adam/studio/research_notes/Short%20form%20hooks%20curiosity%20gap/our_hooks_vs_skip.csv">our_hooks_vs_skip.csv</a>. It shows <strong>skip rate tightly bound to reach</strong>: Spearman −0.53 with reach and −0.69 with average watch.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Skip band</th>
+<th style="text-align: right;">Trial reels</th>
+<th style="text-align: right;">Pushed (reach ≥ 900)</th>
+<th style="text-align: right;">Median reach</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Skip band">Under 30%</td><td data-label="Trial reels">19</td><td data-label="Pushed (reach ≥ 900)">16</td><td data-label="Median reach">1,141</td></tr>
+<tr><td data-label="Skip band">30–35%</td><td data-label="Trial reels">16</td><td data-label="Pushed (reach ≥ 900)">9</td><td data-label="Median reach">978</td></tr>
+<tr><td data-label="Skip band">35–40%</td><td data-label="Trial reels">24</td><td data-label="Pushed (reach ≥ 900)">8</td><td data-label="Median reach">654</td></tr>
+<tr><td data-label="Skip band">40–45%</td><td data-label="Trial reels">22</td><td data-label="Pushed (reach ≥ 900)">6</td><td data-label="Median reach">268</td></tr>
+<tr><td data-label="Skip band">45–50%</td><td data-label="Trial reels">21</td><td data-label="Pushed (reach ≥ 900)">5</td><td data-label="Median reach">302</td></tr>
+<tr><td data-label="Skip band">50% and over</td><td data-label="Trial reels">26</td><td data-label="Pushed (reach ≥ 900)">0</td><td data-label="Median reach">228</td></tr>
+</tbody>
+</table></div>
+<p>Source: <a href="/Users/adam/studio/research_notes/Short%20form%20hooks%20curiosity%20gap/our_hooks_vs_skip_work/desc_output.txt">desc_output.txt</a>. Cutting skip is the right target: our median trial skips 40.5%, and the practical goal is under 30%.</p>
+<p>Two blind model raters labelled every hook without seeing results, and agreed on the yeah-duh call well: <strong>kappa 0.72</strong>. So the test is consistent enough to use as a gate. Only <strong>12 of 128 trial hooks were agreed truisms</strong>, almost all from one template, the pixel "What if your [website thing] was [bad]?" line. <strong>Those truisms skipped no more than the rest.</strong></p>
+<ul>
+<li><strong>Medians:</strong> 38.3% against 41.0%.</li>
+<li><strong>After allowing for format and posting week:</strong> +0.34 points, CI −8.6 to +9.3.</li>
+<li><strong>Best reels:</strong> three of the eight pixel and 3D reels under 28% skip open on agreed truisms ("What if your shop isn't on the map" at 21.5%, the bank login at 24.8%, the birthday room at 25.2%).</li>
+<li><strong>Worst reels:</strong> nine of the ten worst-skip hooks <em>pass</em> the test.</li>
+</ul>
+<p>The raters' overall 1-to-5 "would a stranger stay" score didn't predict skip (rho −0.06), repeating the 4 Nov finding that blind raters couldn't pick winners from the opening. Format and week alone explain R² 0.17, and all seven hook features add only 0.05. Contests ran 12.8 points worse, and week 47 ran 8 points better (<a href="/Users/adam/studio/research_notes/Short%20form%20hooks%20curiosity%20gap/our_hooks_vs_skip_work/analysis_output.txt">analysis_output.txt</a>). Earlier small arm tests agree: five Reddit arms landed at 0.82 to 1.02 of their base, and ten October text-hook types within 0.92 to 1.10 (<a href="/Users/adam/OneDrive/Claude/claude-video-brain/knowledge/22-what-works-for-us.md">knowledge/22</a>).</p>
+<p>This doesn't refute Adam's test; it shows the data can't confirm it. The minimum effect the data could detect is <strong>8.8 points across all trials and 10.0 within pixel and 3D</strong>, and the same spoken hook on different reels varies with a <strong>standard deviation of 5.9 points</strong> (<a href="/Users/adam/studio/research_notes/Short%20form%20hooks%20curiosity%20gap/our_hooks_vs_skip_work/extras_output.txt">extras_output.txt</a>). A real yeah-duh effect of 5 points would be invisible here. A plausible reason the words didn't matter is that the picture carried the opening. The city-map truism sat over a dive from a spinning globe.</p>
+<p>The one hook feature that separated our current films was <strong>talking about the viewer's own website</strong>. In pixel and 3D trials such hooks skipped <strong>+9.7 points more (CI +2.7 to +16.7, Holm-adjusted p 0.056)</strong>. They held <strong>8.5 against 12.3 seconds</strong> of average watch and went with <strong>0.40 times the reach</strong> (<a href="/Users/adam/studio/research_notes/Short%20form%20hooks%20curiosity%20gap/our_hooks_vs_skip_work/followup_output.txt">followup_output.txt</a>). The picture among the best and worst makes the point: only <strong>1 of the 8 low-skip winners was an own-website hook, against 14 of the 19 high-skip losers</strong>. The signal was found after looking, misses correction narrowly, and is tangled with topic, because own-website films are also the tip films. But it fits two other strands:</p>
+<ul>
+<li>Trial audiences are mostly not business owners.</li>
+<li>Golman and Loewenstein's theory predicts that people avoid useful but threatening information about themselves (<a href="https://doi.org/10.1037/dec0000068">Golman &amp; Loewenstein 2018</a>).</li>
+</ul>
+<p>It also collides with Adam's taste. The film notes record that his right swipes favour "one specific fault on the viewer's own website with a sourced fix". The resolution worth testing is to <strong>enter through someone else's door</strong>: tell the fault as something that happened to a named business, and let the viewer realise it applies to them by the payoff.</p>
+<p>The same-story, different-hook pairs are the nearest thing to experiments, though voice, date and format changed too:</p>
+<ul>
+<li><strong>AI picture:</strong> "A photographer entered a real photo in an AI art contest, and it won" skipped 36.7%; "Find the mistake in this AI picture" skipped 19.9%.</li>
+<li><strong>Chevy:</strong> the Chevy-for-a-dollar line skipped 37.2% in 2D and 23.8% in 3D, while "A Chevy dealer's own chatbot told a customer to buy a Tesla" skipped 49.2%.</li>
+<li><strong>Cable car:</strong> 36.0% became 29.8% when the hook moved to the hotel worker who had to tell the couple.</li>
+</ul>
+<p>Whole-hook concept changes moved skip by 6 to 17 points. That is the scale worth testing.</p>
+<p><strong>On the completeness of <code>our_hooks_vs_skip.md</code>.</strong> The note was cut off by a usage limit before its researcher handed back, but it reads as complete. It has an up-front answer and five full sections, each with findings, inferences and gaps. Its key figures match the script outputs on disk: the yeah-duh coefficient, the own-website effect, the skip bands and the noise floor.</p>
+<p>What it lacks:</p>
+<ul>
+<li>A closing hand-back.</li>
+<li>Blind ratings of its own rewrites; its "passes" are the researcher's reading.</li>
+<li>Any coding of the frame-0 pictures.</li>
+<li>A human calibration pass.</li>
+<li>A worst-ten list that is useful today: it is mostly AI-news topics Adam retired on 25 Nov. The toolkit below adds rewrites of our current-format truisms to fill that gap.</li>
+</ul>
+<p>It also has one small internal slip. It says four of the eight best pixel and 3D reels open on truisms, but the fourth (pop-ups) sits at 29.4%, outside its own under-28% cut, and its exploratory table counts three.</p>
+<h2>Test whole hooks across films, not words within one</h2>
+<p>The arithmetic decides the method (<a href="/Users/adam/studio/research_notes/Short%20form%20hooks%20curiosity%20gap/headline_evidence_testing.md">headline_evidence_testing.md</a>):</p>
+<ul>
+<li>Telling <strong>25% from 40% skip needs about 152 views per version</strong>, which one pair of trial reels can manage.</li>
+<li>Telling 30% from 35% needs about 1,376, which no single trial reaches.</li>
+<li>At 300 views each, the smallest gap reliably detectable is about <strong>10 points</strong>; at 1,000 views it is about 6.</li>
+<li>Two <em>identical</em> reels at 100 views differ by 5 points or more <strong>44% of the time</strong> by chance alone.</li>
+<li>Checking results ten times and stopping at the first "significant" one turns a 5% false-win rate into about <strong>20%</strong>.</li>
+<li>Each trial reel is distributed separately and adaptively, not randomised, so real noise is larger still. Repeat tests of identical headlines flipped winner a quarter of the time.</li>
+</ul>
+<p>Single wording tweaks, worth 1 to 3% in headline data, will never show up in our tests. Big concept differences can.</p>
+<p>Adam's rules close off the textbook design. He said on 2 Dec that variants must be "totally dissimilar" and "LOOK different". The same-body hook pairs of 7 Nov were cancelled because they failed the near-duplicate check, and Instagram may penalise near-duplicates. The design that fits is a <strong>counterbalanced series</strong>:</p>
+<ol>
+<li>Pick one contrast between two hook <em>kinds</em>, for example "someone else's event" against "your website".</li>
+<li>Build 4 to 6 films, each in two different-looking worlds (Adam's own choice of "same story, new worlds").</li>
+<li>Swap which world gets which hook kind from film to film, so the look evens out across the series.</li>
+<li>Post each film's two versions the same day as trial reels.</li>
+<li>Read once, at 24 hours.</li>
+<li>Score the series on how many films the hook kind won, and by how much on average.</li>
+</ol>
+<p>Ties are a normal result; YouTube's own test tool routinely reports "Performed Same" (<a href="https://support.google.com/youtube/answer/16391400?hl=en">YouTube Help</a>). Read skip first, then the retention curve and shares per reach. A hook that wins at 3 seconds but loses viewers faster afterwards over-promised.</p>
+<p>Do not read skip at 2 hours: on our account it predicted nothing (0.00, n = 9) (<a href="/Users/adam/vaults/coltura/Research/Hook%20and%20Attention%20Research%20Log.md">Hook and Attention Research Log</a>). At 3 to 5 trials a day, one contrast of 8 reels takes 2 to 3 days.</p>
+<p>Two cleaner routes exist, and both need Adam's go-ahead.</p>
+<ul>
+<li><strong>YouTube video A/B testing.</strong> Since late September 2026 it splits real viewers between two whole cuts of a Short and picks the cut that holds attention best, explicitly pitched for testing "two different opening hooks" (<a href="https://www.youtube.com/watch?v=ImqahdmBXo8">Made on YouTube</a>). It sidesteps Instagram's near-duplicate problem entirely. It is the first truly randomised hook test open to a small studio.</li>
+<li><strong>A Meta ads A/B split</strong>, which falls under the evergreen-campaign rule.</li>
+</ul>
+<p>AI cannot replace either. On Upworthy tests, prompted GPT-4 picked the best headline only <strong>40% of the time against 33% chance</strong> (<a href="https://arxiv.org/html/2406.02611v3">LOLA, arXiv</a>). Raw LLM predictions recovered just <strong>39% of the true effect size</strong> (<a href="https://engineering.atspotify.com/2026/8/when-can-llms-replace-humans-in-a-b-tests/">Spotify Engineering</a>). Our own raters' scores didn't track skip. Use a model as a bouncer that rejects rule-breakers, never as a judge of winners.</p>
+<h2>Conclusion</h2>
+<p>The research moves the hook problem from wording to perception. The words of a hook decide whether a viewer <em>can</em> feel a gap: no truism, a specific subject, a belief to flip. But whether they stay past three seconds looks mostly decided by what they see and who the story is about. On our account the clearest levers so far are format, the opening picture, and not making the trial audience hear "your website" before they have a reason to care. That makes the yeah-duh test a cheap, reliable floor rather than a growth engine, and it points testing effort at frame-0 pictures and story framing, contrasted in big moves across several films.</p>
+<p>The second shift is from one gap to a chain. A single held mystery fails twice over: curiosity fades within seconds in a feed, and most of our viewers had already left before the payoff. Adam's instinct for "multiple curiosity gaps tied together" matches the best-supported structure: a picture that asks "what?", a first line that answers it and asks "why?", and a small real answer by about ten seconds that opens the bigger question. That structure can be checked on paper before a single frame is rendered, which is why it heads the toolkit below.</p>
+<h2>The toolkit: rulebook, pre-flight checklist and rewrites</h2>
+<p>These build on <a href="/Users/adam/OneDrive/Claude/claude-video-brain/knowledge/14-hooks.md">knowledge/14</a> and <a href="/Users/adam/OneDrive/Claude/claude-video-brain/knowledge/34-story-and-hook-rules.md">knowledge/34</a>, whose rules still stand: something starts moving in frames 0 to 10, picture, text and voice say one thing, one planted question, "but" or "therefore" never "and then", last line first, no tip lists. Strength labels: <strong>Strong</strong> (replicated lab or meta-analysis), <strong>Moderate</strong> (large field data), <strong>Weak</strong> (single study or practitioner), <strong>Ours</strong> (our account), <strong>Judgement</strong>.</p>
+<h3>The rulebook</h3>
+<ol>
+<li><strong>Run the yeah-duh test, then two more replies.</strong> Say the hook aloud and answer "yeah, duh", then "so what?", then "huh?". If any reply is fair, rewrite. (Adam's rule; Strong mechanism; raters agree at kappa 0.72; Ours shows no skip effect alone.)</li>
+<li><strong>Aim at a belief the viewer holds confidently and wrongly.</strong> The strongest gap is "you're sure of X, but". (Strong, Vogl.)</li>
+<li><strong>Name the subject in the first half of the first line, and show it at frame 0.</strong> Context first: the viewer must know what it's about within one or two seconds. (Moderate, Loewenstein/Kallaway/heyDominik.)</li>
+<li><strong>Withhold the answer, never the subject.</strong> No "this one thing", "something", "wait till you see". (Moderate, Scott; Le Quéré &amp; Matias.)</li>
+<li><strong>State it; don't wrap it in "What if".</strong> A belief flip phrased as a hypothetical reads as a truism. Keep questions only when they are a real bet with an answer. (Moderate for statements over questions in headlines; Ours for the "What if" trap.)</li>
+<li><strong>Chain the gaps: each answer opens the next.</strong> At most two open at once, a small real answer by about 10 s, the big answer after it, then a turn. (Weak to moderate, Ruan; Loewenstein; Ours: 18 of 20 viewers gone before the payoff; bit_wonder 13 of 14.)</li>
+<li><strong>Enter through someone else's door.</strong> Open on a named person or business something happened to; let the viewer find it's them by the payoff. Test it before making it law. (Moderate, Upworthy third-person; Ours exploratory, own-website hooks +9.7 skip.)</li>
+<li><strong>The picture carries the hook.</strong> One focal point, already moving, ideally coming towards the lens, the hero with eyes, no logo or centred brand. Frame 0 must work as a still poster. (Strong for motion onset; Moderate for brand placement.)</li>
+<li><strong>The text adds the gap; it never labels the picture.</strong> Use 2 to 4 words at frame 0, a second beat at 0.4 to 1.2 s, and the same idea as the voice. (Weak, reference reels; reading rates.)</li>
+<li><strong>Give the viewer a job only with a live number and a reason to stay.</strong> A countdown, a count, or a bet on the outcome, with the payoff after the timer. (Weak, Science in 8bit; Brod mechanism.)</li>
+<li><strong>Show the stakes as something that happened to someone, not fear words.</strong> (Moderate, Robertson; Oosterwijk.)</li>
+<li><strong>One insight, not a list.</strong> One fact should close the gap. (Theory, Loewenstein; Adam's no-tip-lists rule.)</li>
+<li><strong>The payoff must beat the promise.</strong> If two readers given only the hook can guess the payoff, it's too weak. (Moderate, Marvin &amp; Shohamy; Galloway.)</li>
+<li><strong>Everything true and sourced.</strong> Every number carries its source on screen, and invented businesses are labelled. (House rule, not negotiable.)</li>
+<li><strong>Expect small effects from words; spend tests on big differences.</strong> Never test word swaps. (Strong, headline studies; Ours, noise SD about 6 points.)</li>
+</ol>
+<h3>The pre-flight checklist (run on any hook before it's voiced)</h3>
+<ol>
+<li>Pause on frame 0 with the sound off. Can a stranger say what it's about in one second?</li>
+<li>Is the subject named in the first half of the first line?</li>
+<li>Say the hook, then "yeah, duh". Is that a fair reply? If yes, fail.</li>
+<li>Say "so what?" Does a non-owner scrolling at night have a reason to care? If not, fail.</li>
+<li>Say "huh?" Is there more than one way to read it, or a word a 10-year-old wouldn't know? If yes, fail.</li>
+<li>Write the question it plants, in 8 words or fewer. Can't? Fail.</li>
+<li>Does it contradict something the viewer is sure of, or show something they couldn't predict?</li>
+<li>Is the answer hidden in frame 0, in both the picture and the text?</li>
+<li>By 3 s, is exactly one question open, and does its answer open the next by about 10 s?</li>
+<li>Is the frame-0 text 4 words or fewer, adding the gap rather than a label, and the same idea as the voice?</li>
+<li>Does something start moving in frames 0 to 10, with one focal point and no logo?</li>
+<li>Is it free of "What if [obvious bad thing]", "wait till", "this one thing", superlatives and fear words?</li>
+<li>If it says "your website", is there a version that names someone else, so the test can run?</li>
+<li>Does every number have a source to show on screen?</li>
+<li>If this is a test, does the other version differ by a whole concept, not a word?</li>
+</ol>
+<h3>Our current-format truism hooks, rewritten</h3>
+<p>Every rewrite below uses only facts already in that film's <code>film.json</code>, which is cited. Invented businesses are the films' existing labelled ones. These are untested drafts, not yet rated blind, and they need Adam's OK. Skip and reach are from trial reels where posted.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Film</th>
+<th>Original hook (skip, reach)</th>
+<th>Rewrite: frame 0 / text / spoken</th>
+<th>The chained gaps</th>
+<th>Fact it rests on</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Film">px-blocks-phone</td><td data-label="Original hook (skip, reach)">"What if your site won't fit a phone." (33.9%, 265)</td><td data-label="Rewrite: frame 0 / text / spoken">A laptop and a phone side by side; Google's crawler walks past the laptop and climbs onto the phone / GOOGLE PICKS THIS ONE / "Google doesn't rank the website you see on your laptop. It ranks this one."</td><td data-label="The chained gaps">Why the phone? → what breaks on a phone? → the fix</td><td data-label="Fact it rests on">Google mobile-first indexing (<a href="/Users/adam/VideoScratch/pixel-catalogue/films/px-blocks-phone/film.json">film.json</a>)</td></tr>
+<tr><td data-label="Film">px-can-you-read-this</td><td data-label="Original hook (skip, reach)">"What if the words on your website are too pale to read?" (37.9%, 129)</td><td data-label="Rewrite: frame 0 / text / spoken">A plumber's home page; a contrast needle swings and stops at 2.8 against a red line at 4.5 / 8 IN 10 FAIL THIS / "More than eight in ten home pages fail one simple test, and it isn't speed."</td><td data-label="The chained gaps">Which test? → which bit fails? → the fix</td><td data-label="Fact it rests on">WebAIM Million 2026: 83.9% low-contrast text (<a href="/Users/adam/VideoScratch/pixel-catalogue/films/px-can-you-read-this/film.json">film.json</a>)</td></tr>
+<tr><td data-label="Film">px-dungeon-profile</td><td data-label="Original hook (skip, reach)">"What if your Google listing is half empty." (41.5%, 134)</td><td data-label="Rewrite: frame 0 / text / spoken">A listing card slams down with five chests, two open; a counter shows 2/5 / 2 OF 5 OPEN / "Google says complete listings are likelier to show up nearby. Here are the five boxes, and one of them changes every bank holiday."</td><td data-label="The chained gaps">What are the five? → which one changes? → what happens if you don't</td><td data-label="Fact it rests on">Google Business Profile help: complete info, hours including special hours (<a href="/Users/adam/VideoScratch/pixel-catalogue/films/px-dungeon-profile/film.json">film.json</a>)</td></tr>
+<tr><td data-label="Film">px-how-a-zip-works</td><td data-label="Original hook (skip, reach)">"What if your website was sent the slow way... every single time?" (38.7%, 139)</td><td data-label="Rewrite: frame 0 / text / spoken">A web page stuffed unfolded into a giant parcel; a server switch reads SHRINK: OFF / ONE SWITCH. OFF. / "Web servers have a switch that shrinks every page before it's sent. On this site, it was off."</td><td data-label="The chained gaps">What switch? → how much smaller? → is mine off?</td><td data-label="Fact it rests on">MDN on compression (<a href="/Users/adam/VideoScratch/pixel-catalogue/films/px-how-a-zip-works/film.json">film.json</a>)</td></tr>
+<tr><td data-label="Film">px-hidden-gecko</td><td data-label="Original hook (skip, reach)">"What if a customer tapped your number... and nothing happened?" (43.3%, 259)</td><td data-label="Rewrite: frame 0 / text / spoken">A thumb jabs a plumber's number; TAPS: 3; nothing happens / TAP. TAP. TAP. / "She tapped Finch Plumbing's number three times. It looked like a number. It wasn't one."</td><td data-label="The chained gaps">What was it? → why can't you tap it? → check yours</td><td data-label="Fact it rests on">A number inside an image can't be dialled; tel: links (<a href="/Users/adam/VideoScratch/pixel-catalogue/films/px-hidden-gecko/film.json">film.json</a>)</td></tr>
+<tr><td data-label="Film">px-name-that-tune</td><td data-label="Original hook (skip, reach)">"What if the video on your homepage... never even played?" (51.8%, 1,078)</td><td data-label="Rewrite: frame 0 / text / spoken">A café homepage video frozen on frame one, a speaker icon blaring, a browser bouncer stepping in / BLOCKED. / "Browsers block one kind of homepage video from playing. Two words in the code let it through."</td><td data-label="The chained gaps">Which kind? → which words? → done</td><td data-label="Fact it rests on">MDN and WebKit autoplay rules: muted video may autoplay (<a href="/Users/adam/VideoScratch/pixel-catalogue/films/px-name-that-tune/film.json">film.json</a>)</td></tr>
+<tr><td data-label="Film">px-odd-one-out</td><td data-label="Original hook (skip, reach)">"What if your Book Now button was right there... and nobody saw it?" (40.9%, 628)</td><td data-label="Rewrite: frame 0 / text / spoken">Six identical buttons; a cursor slides past all six; BOOKINGS TODAY: 0 / 6 BUTTONS. 0 BOOKINGS. / "A 1933 memory experiment explains why nobody presses this Book button. The problem isn't the button. It's the other five."</td><td data-label="The chained gaps">What's wrong with the five? → what did the experiment find? → the fix</td><td data-label="Fact it rests on">Von Restorff 1933 isolation effect; bookings are the film's labelled story (<a href="/Users/adam/VideoScratch/pixel-catalogue/films/px-odd-one-out/film.json">film.json</a>)</td></tr>
+<tr><td data-label="Film">px-hive-job</td><td data-label="Original hook (skip, reach)">"What if your cookie banner only has a yes button?" (36.1%, 507)</td><td data-label="Rewrite: frame 0 / text / spoken">A normal-looking banner slides up: big "Accept all", small "More options" / THE "BAD" EXAMPLE / "This is the UK privacy watchdog's own example of a bad cookie banner. Spot what's missing."</td><td data-label="The chained gaps">Spot it (a guess on something that looks fine) → the rule → the fix</td><td data-label="Fact it rests on">ICO consent guidance, bad example (<a href="/Users/adam/VideoScratch/pixel-catalogue/films/px-hive-job/film.json">film.json</a>)</td></tr>
+<tr><td data-label="Film">px-google-hours (unposted)</td><td data-label="Original hook (skip, reach)">"What if Google says you're closed... on your busiest day?"</td><td data-label="Rewrite: frame 0 / text / spoken">Rosa's Café shutters roll up under bunting; the calendar flips to a bank holiday Monday; her listing flashes a warning badge / OPEN. GOOGLE DOUBTS IT. / "Rosa's Café was open all bank holiday Monday. Google still warned her customers that her hours might differ."</td><td data-label="The chained gaps">Why? → how to stop it</td><td data-label="Fact it rests on">Google may warn hours differ on holidays; special hours; Rosa invented (<a href="/Users/adam/VideoScratch/pixel-catalogue/films/px-google-hours/film.json">film.json</a>)</td></tr>
+<tr><td data-label="Film">px-seo-fortnite (unposted)</td><td data-label="Original hook (skip, reach)">"If your business is on page two of Google, nobody lands there."</td><td data-label="Rewrite: frame 0 / text / spoken">100 tiny searchers parachute onto a results page; a counter shows where they land / WHERE 100 LAND / "A hundred people search Google. Fewer than one clicks anything on page two. Here's where the other ninety-nine go."</td><td data-label="The chained gaps">Where? → why there? → how to be there</td><td data-label="Fact it rests on">Backlinko: page two 0.63%, result one 27.6% (<a href="/Users/adam/VideoScratch/pixel-catalogue/films/px-seo-fortnite/film.json">film.json</a>)</td></tr>
+<tr><td data-label="Film">qr-code-pixel (unposted)</td><td data-label="Original hook (skip, reach)">"What if coffee landed on the QR code on your menu."</td><td data-label="Rewrite: frame 0 / text / spoken">Two menu QR codes; one coffee cup tips the same spill onto both / ONE STILL WORKS / "Same coffee, same spill, two menu QR codes. Only one still opens the website."</td><td data-label="The chained gaps">Which one? (a bet) → why? → how to pick yours</td><td data-label="Fact it rests on">QR error-correction levels; both codes tested with a real decoder (<a href="/Users/adam/VideoScratch/pixel-catalogue/films/qr-code-pixel/film.json">film.json</a>)</td></tr>
+<tr><td data-label="Film">px-alt-text (unposted)</td><td data-label="Original hook (skip, reach)">"What if Google couldn't see... any of your photos?"</td><td data-label="Rewrite: frame 0 / text / spoken">A bathroom fitter's photo gallery; Google's eye scans and finds only grey tags marked "(blank)" / THE HIDDEN LABEL / "Every photo on a website has a hidden label. Google says it's the most important one you can give a picture."</td><td data-label="The chained gaps">What label? → what should it say? → how to add it</td><td data-label="Fact it rests on">Google: alt text is "the most important attribute" (<a href="/Users/adam/VideoScratch/pixel-catalogue/films/px-alt-text/film.json">film.json</a>)</td></tr>
+<tr><td data-label="Film">px-overworld-catch (unposted)</td><td data-label="Original hook (skip, reach)">"What if your website hides the four things people check first."</td><td data-label="Rewrite: frame 0 / text / spoken">A customer hunts frantically across a home page past four empty slots shaped like the letter P / 4 THINGS. ALL P. / "811 people were asked what matters most on a local firm's website. The top four answers all start with P."</td><td data-label="The chained gaps">What are they? → are they on mine?</td><td data-label="Fact it rests on">BrightLocal survey, 2014, US and Canada; source shown on screen (<a href="/Users/adam/VideoScratch/pixel-catalogue/films/px-overworld-catch/film.json">film.json</a>)</td></tr>
+<tr><td data-label="Film">key-film-pixel</td><td data-label="Original hook (skip, reach)">"What if your website showed strangers where you live." (40.4%, 133)</td><td data-label="Rewrite: frame 0 / text / spoken">A photo of a van on a driveway on a plumber's site; a map pin wriggles out of the photo and flies to a map / INSIDE THIS PHOTO / "This photo of a van is on a plumber's website. Hidden inside it is a pin to the drive it was taken on."</td><td data-label="The chained gaps">How? → how to strip it</td><td data-label="Fact it rests on">Apple: photos can embed location coordinates; the van photo is illustrative (<a href="/Users/adam/VideoScratch/pixel-catalogue/films/key-film-pixel/film.json">film.json</a>)</td></tr>
+<tr><td data-label="Film">px-fake-login (the lesson)</td><td data-label="Original hook (skip, reach)">"What if a perfect copy of your bank's login... just took your password?" (24.8%, 1,073; rated a truism for its wrapper)</td><td data-label="Rewrite: frame 0 / text / spoken">Keep the picture / A PERFECT COPY / "A perfect copy of her bank's login page took her password."</td><td data-label="The chained gaps">How was it perfect? → how do you tell?</td><td data-label="Fact it rests on">As posted</td></tr>
+</tbody>
+</table></div>
+<h3>The worst-skip hooks, rewritten</h3>
+<p>These rewrites come from the researcher's note and use only facts in each script. The AI-news rewrites are teaching examples only, because Adam retired those topics on 25 Nov.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Reel (skip, reach)</th>
+<th>Original</th>
+<th>Rewrite</th>
+<th>What it fixes</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Reel (skip, reach)">px-did-you-see-the-whale (61.0%, 96)</td><td data-label="Original">"What if your best offer was on slide four... and got four clicks in every hundred?"</td><td data-label="Rewrite">"On one university's homepage, picture one in the slideshow got 84 clicks in every 100. Guess what picture four got."</td><td data-label="What it fixes">Truism and jargon become a real number plus a bet</td></tr>
+<tr><td data-label="Reel (skip, reach)">one-tap-pixel (57.7%, 165)</td><td data-label="Original">"This tap is about to cross an ocean."</td><td data-label="Rewrite">"Tap a link, and it can cross the ocean floor and back faster than a blink. So why are so many websites slow?"</td><td data-label="What it fixes">Adds context and a "but"</td></tr>
+<tr><td data-label="Reel (skip, reach)">order-button-3d (55.1%, 148)</td><td data-label="Original">"Your customer taps order on your Google page. It opens a delivery app you never switched on."</td><td data-label="Rewrite">"Google puts Order buttons on takeaways' pages. Who switched them on? Not the takeaways."</td><td data-label="What it fixes">Third party first; withholds who</td></tr>
+<tr><td data-label="Reel (skip, reach)">px-count-to-a-billion (53.1%, 125)</td><td data-label="Original">"You answer a website enquiry the next day. Now guess how much better it goes within the hour."</td><td data-label="Rewrite">"Two businesses get the same enquiry. One replies within the hour, one the next day. Guess how much likelier the first is to reach them."</td><td data-label="What it fixes">Removes the accusation and makes it a bet</td></tr>
+<tr><td data-label="Reel (skip, reach)">dpd-poem (71.2%, 128)</td><td data-label="Original">"Parcel firm DPD's AI swore at a customer, then wrote a poem calling DPD useless."</td><td data-label="Rewrite">"A man's parcel went missing. So he asked DPD's own chatbot for a poem about DPD."</td><td data-label="What it fixes">Stops giving away the punchline</td></tr>
+<tr><td data-label="Reel (skip, reach)">fake-deal (61.9%, 246)</td><td data-label="Original">"Google's AI made up a deal at a small restaurant, and customers yelled at the staff."</td><td data-label="Rewrite">"Large pizza for the price of a small. This restaurant never offered it, so why did customers keep asking?"</td><td data-label="What it fixes">Withholds the culprit</td></tr>
+<tr><td data-label="Reel (skip, reach)">reading-list (64.1%, 221)</td><td data-label="Original">"A big American newspaper printed a summer reading list, and most of the books don't exist."</td><td data-label="Rewrite">"A newspaper's summer reading list recommended a new Isabel Allende novel. She never wrote it."</td><td data-label="What it fixes">A named person; the twist withheld</td></tr>
+</tbody>
+</table></div>
+<h3>The city-map queue and Adam's two brief hooks</h3>
+<p>Three of the ten queued city-map openings fail the test on both raters and should go:</p>
+<ul>
+<li>o2 "Your shop is down there."</li>
+<li>o5 "Dropping in on your shop."</li>
+<li>o8 "Your customer is looking. Are you?"</li>
+</ul>
+<p>o10 "Three, two, one. Where are you?" is split. The strongest passing lines are "This is why your phone isn't ringing.", "Your shop is here. Google disagrees." and the timed challenges ("Find your shop. Three seconds."). Every queued line is a "your shop" line, so at least one arm should not be about the viewer. "Pipe burst. Who does Google pick?" passes and names someone else's emergency (<a href="/Users/adam/studio/research_notes/Short%20form%20hooks%20curiosity%20gap/our_hooks_vs_skip_queue.csv">queue ratings</a>).</p>
+<p><strong>"Claude is late for work"</strong> passes as briefed. The picture of operatic panic opens the gap, the calm line supplies context and an incongruity (why this much terror for lateness?), and the story hands one question to the next. Its risk is that the line on its own is mundane, so the visual must land in frame 0.</p>
+<p><strong>"I underestimated AI. And so have you."</strong> is at real risk of failing Adam's own test. In late 2026 "AI is moving faster than expected" is a common claim, so a stranger can fairly reply "yeah, duh" or "so what". The line is also abstract, a verdict, and its "you" accuses the viewer. The brief's own visual idea is the real hook: an impressive shot, then the camera pulls back to reveal it was built by a coding agent writing code. Let that reveal carry the gap and say the line after it, or replace it with a concrete claim built from Adam's real figures once he has been interviewed. A shape to test is "Six months ago, a shot like this meant a £59-a-month video subscription. Nobody filmed this one. It's code." Every figure in it needs Adam's confirmation [check].</p></main></body></html>
